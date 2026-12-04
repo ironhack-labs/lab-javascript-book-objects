@@ -73,7 +73,7 @@ booksArray.forEach(book => {
   book.readingTime =  Math.ceil((book.pages * 500) / 90 )
 })
 
-console.log(booksArray);
+//console.log(booksArray);
 
 
 
@@ -100,11 +100,30 @@ const dictionary = {
         ["Blink", 287],
     ],
 };
-
-function booksByAuthor() {
+//console.log(dictionary["J. K. Rowling"]);
+//console.log(Object.keys(dictionary));
+function booksByAuthor(authorDictionary) {
   // Your code here:
+  let booksArray = []
+  Object.keys(authorDictionary).forEach(key => {
+    //console.log(authorDictionary[key]);
+    const  authorBooks = authorDictionary[key];
+    authorBooks.forEach(book => {
+      const  bookObject = {
+        title : book[0],
+        pages : book[1],
+        author : key
+
+      }
+      booksArray.push(bookObject);
+
+    });
+    
+  })
+  return booksArray;
   
 }
+console.log(booksByAuthor(dictionary));
 
 
 
