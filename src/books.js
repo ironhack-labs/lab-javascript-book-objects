@@ -1,5 +1,7 @@
 // Iteration 1 | Books Array
 
+const { BokehDepthShader } = require("three/examples/jsm/shaders/BokehShader2.js");
+
 const book1 = {
 title: "The Old Man and the Sea",
 pages: 128,
@@ -57,7 +59,11 @@ function getBookDetails(book) {
 
 // Iteration 3 | Delete Language
 // Your code here:
+booksArray.forEach(book => {
+  delete book.details.language;
+})
 
+console.log(booksArray);
 
 
 
