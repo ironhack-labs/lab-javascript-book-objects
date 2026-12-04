@@ -128,7 +128,16 @@ console.log(booksByAuthor(dictionary));
 
 
 // Bonus: Iteration 6 | Average Page Count
-function averagePageCount() {
+function averagePageCount(booksArr) {
   // Your code here:
-  
+  let totalPagesCount = 0 ; 
+  let totalBooksCount = 0; 
+
+  booksArr.forEach(book => {
+    totalPagesCount += book.pages
+    totalBooksCount++;
+  });
+  return totalPagesCount / totalBooksCount
 }
+
+//
