@@ -137,14 +137,22 @@ const dictionaryExample = {
   ],
 };
 
-booksByAuthor.forEach(author => {
-  // Your code here:
-const title = author[0]
-const pages = author [1]
 
+function booksByAuthor(dictionnary){
+  const result = []
+  for (const author in dictionnary) {
+    console.log(author)
+    for (const books of dictionnary[author]){
+      result.push(
+        {title: books[0],
+          pages: books[1],
+          author: author,
+        })
+  }
 }
-
-
+return result 
+}
+console.log(booksByAuthor(dictionaryExample))
 
 // Bonus: Iteration 6 | Average Page Count
 function averagePageCount() {
